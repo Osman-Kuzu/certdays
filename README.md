@@ -10,7 +10,9 @@ dotnet run --project Tool.csproj -- certificate.txt 2026-12-01T00:00:00Z 14
 days: 9
 ```
 
-The input is a local text file containing not-after=ISO-8601. It prints days remaining and exits 1 below the supplied limit.
+## How it works
+
+certdays reads `not-after=ISO-8601` lines from a local text file, subtracts the reference date supplied on the command line, and prints the remaining whole days. It exits with status 1 when the result falls below the limit, which makes the same check repeatable in a scheduled job or test because the reference date is explicit.
 
 ```
 dotnet run --project tests/tests.csproj
@@ -18,4 +20,4 @@ dotnet run --project tests/tests.csproj
 
 .NET 8 and the base class library only.
 
-What is not built yet is in [ROADMAP.md](ROADMAP.md): PEM parsing, certificate chains, and a current-date mode.
+Further work is tracked in [ROADMAP.md](ROADMAP.md).
