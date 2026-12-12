@@ -1,0 +1,2 @@
+using System; using System.Globalization; using System.IO;
+public static class CertDays { public static int Check(string p,DateTimeOffset from,int limit){int bad=0;foreach(var line in File.ReadLines(p)){if(!line.StartsWith("not-after="))continue;var e=DateTimeOffset.Parse(line[10..],CultureInfo.InvariantCulture);var days=(e-from).Days;Console.WriteLine($"days: {days}");if(days<limit)bad=1;}return bad;} }

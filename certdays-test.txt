@@ -1,0 +1,2 @@
+subject=CN=test
+not-after=2026-12-10T00:00:00Z

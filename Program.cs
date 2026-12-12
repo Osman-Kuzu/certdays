@@ -1,0 +1,1 @@
+using System; class Program { static int Main(string[] a){if(a.Length!=3)return 2;return CertDays.Check(a[0],DateTimeOffset.Parse(a[1]),int.Parse(a[2]));} }

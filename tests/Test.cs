@@ -1,0 +1,1 @@
+using System; class Test { static void Main(){if(CertDays.Check("certdays-test.txt",DateTimeOffset.Parse("2026-12-01T00:00:00Z"),14)!=1)throw new Exception("expiry");Console.WriteLine("certdays test passed");} }
